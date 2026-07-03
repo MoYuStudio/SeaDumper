@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://cboatscene001"]
+
+[ext_resource type="Script" uid="uid://dynufxjto1m22" path="res://boat/boat.gd" id="1_boat"]
+[ext_resource type="ArrayMesh" uid="uid://d3sy5rgc416j7" path="res://asset/boat_model/boat-sail-a.obj" id="2_mesh"]
+[ext_resource type="PackedScene" uid="uid://btb4crw5xxf8c" path="res://ui/boat_health_bar.tscn" id="3_health_bar"]
+[ext_resource type="AudioStream" uid="uid://kfcb2mfvnqmo" path="res://asset/audio/boat.mp3" id="4_engine"]
+[ext_resource type="AudioStream" uid="uid://ctv74j70r2re0" path="res://asset/audio/knock.mp3" id="5_knock"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_boat"]
+friction = 0.4
+bounce = 0.15
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_boat"]
+size = Vector3(1.8, 6, 3.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hit"]
+size = Vector3(2.2, 5.5, 4)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wake"]
+emission_shape = 3
+emission_box_extents = Vector3(1.1, 0.08, 0.25)
+direction = Vector3(0, 0.45, -1)
+spread = 28.0
+flatness = 0.35
+initial_velocity_min = 1.5
+initial_velocity_max = 4.5
+angular_velocity_min = -180.0
+angular_velocity_max = 180.0
+gravity = Vector3(0, -2.5, 0)
+scale_min = 0.12
+scale_max = 0.32
+color = Color(0.88, 0.96, 1, 0.55)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ml88t"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.5058824)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ml88t"]
+material = SubResource("StandardMaterial3D_ml88t")
+
+[node name="Boat" type="RigidBody3D" unique_id=1473839891]
+mass = 5.0
+physics_material_override = SubResource("PhysicsMaterial_boat")
+gravity_scale = 0.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, -0.5, 0)
+linear_damp = 0.8
+angular_damp = 1.5
+script = ExtResource("1_boat")
+
+[node name="BoatMesh" type="MeshInstance3D" parent="." unique_id=449088134]
+mesh = ExtResource("2_mesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=683526961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5646217, 0)
+shape = SubResource("BoxShape3D_boat")
+
+[node name="HitArea" type="Area3D" parent="." unique_id=638003317]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea" unique_id=1448779064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("BoxShape3D_hit")
+
+[node name="WakeSplash" type="GPUParticles3D" parent="." unique_id=1838145918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25735694, -1.6731344)
+amount = 128
+lifetime = 0.6
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_wake")
+draw_pass_1 = SubResource("BoxMesh_ml88t")
+
+[node name="BoatHealthBar" parent="." unique_id=1862221216 instance=ExtResource("3_health_bar")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 3, 0)
+visible = false
+
+[node name="EngineSound" type="AudioStreamPlayer3D" parent="." unique_id=1325946655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1.2)
+stream = ExtResource("4_engine")
+volume_db = 80.0
+unit_size = 2.0
+max_distance = 40.0
+
+[node name="KnockSound" type="AudioStreamPlayer3D" parent="." unique_id=571958972]
+stream = ExtResource("5_knock")
+unit_size = 2.0
+max_distance = 50.0
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=975316236]
+transform = Transform3D(-1, -2.4096984e-08, 8.403617e-08, 0, 0.9612617, 0.27563736, -8.742278e-08, 0.27563736, -0.9612617, 0, 6, -9)

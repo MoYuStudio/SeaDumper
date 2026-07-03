@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bde31bxec1c32"
+path="res://.godot/imported/ramp.obj-a5c4efd496fbe5a97d3f1649c4c0f9ca.mesh"
+
+[deps]
+
+files=["res://.godot/imported/ramp.obj-a5c4efd496fbe5a97d3f1649c4c0f9ca.mesh"]
+
+source_file="res://asset/boat_model/ramp.obj"
+dest_files=["res://.godot/imported/ramp.obj-a5c4efd496fbe5a97d3f1649c4c0f9ca.mesh", "res://.godot/imported/ramp.obj-a5c4efd496fbe5a97d3f1649c4c0f9ca.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://btb4crw5xxf8c"]
+
+[ext_resource type="Script" uid="uid://n8khsjpdrthl" path="res://ui/boat_health_bar.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bh38jycp86riq" path="res://asset/texture/under.png" id="2_under"]
+[ext_resource type="Texture2D" uid="uid://cj0r7iqu01b2m" path="res://asset/texture/over.png" id="3_over"]
+[ext_resource type="Texture2D" uid="uid://by6hwxangc313" path="res://asset/texture/progress.png" id="4_progress"]
+
+[node name="BoatHealthBar" type="Node3D" unique_id=77699074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, 0)
+script = ExtResource("1_script")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=2097943966]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(64, 8)
+render_target_update_mode = 4
+
+[node name="DamageTrail" type="TextureProgressBar" parent="SubViewport" unique_id=12248375]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 100.0
+texture_under = ExtResource("2_under")
+texture_over = ExtResource("3_over")
+texture_progress = ExtResource("4_progress")
+tint_progress = Color(1, 0.75, 0.75, 0.95)
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="SubViewport" unique_id=308105549]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 100.0
+texture_under = ExtResource("2_under")
+texture_over = ExtResource("3_over")
+texture_progress = ExtResource("4_progress")
+tint_progress = Color(0.2, 0.95, 0.25, 1)
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=2000613628]
+modulate = Color(1, 1, 1, 0.95)
+pixel_size = 0.0045
+billboard = 1

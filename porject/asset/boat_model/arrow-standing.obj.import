@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://d0d7uu3n781eg"
+path="res://.godot/imported/arrow-standing.obj-b0224cde09bc9793a1d216ee2c9fdca8.mesh"
+
+[deps]
+
+files=["res://.godot/imported/arrow-standing.obj-b0224cde09bc9793a1d216ee2c9fdca8.mesh"]
+
+source_file="res://asset/boat_model/arrow-standing.obj"
+dest_files=["res://.godot/imported/arrow-standing.obj-b0224cde09bc9793a1d216ee2c9fdca8.mesh", "res://.godot/imported/arrow-standing.obj-b0224cde09bc9793a1d216ee2c9fdca8.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

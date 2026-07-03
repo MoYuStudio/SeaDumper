@@ -1,0 +1,247 @@
+[gd_scene format=3 uid="uid://daqebt5jyq5py"]
+
+[ext_resource type="Shader" uid="uid://7itg48btv2fy" path="res://shader/sky.gdshader" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://dp8apl5jvvt7h" path="res://main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://dtfrpx00ur06j" path="res://boat/enemy_spawner.gd" id="1_spawner"]
+[ext_resource type="Shader" uid="uid://ctgdmrkgiocus" path="res://shader/water.gdshader" id="2_1bvp3"]
+[ext_resource type="AudioStream" uid="uid://cd8xatxh7qey1" path="res://asset/audio/sea.mp3" id="2_yaehf"]
+[ext_resource type="PackedScene" uid="uid://cboatscene001" path="res://boat/boat.tscn" id="3_boat"]
+[ext_resource type="Texture2D" uid="uid://bh38jycp86riq" path="res://asset/texture/under.png" id="5_272bh"]
+[ext_resource type="ArrayMesh" uid="uid://du6o53gh3thhk" path="res://asset/boat_model/buoy-flag.obj" id="6_2cqfq"]
+[ext_resource type="Texture2D" uid="uid://cj0r7iqu01b2m" path="res://asset/texture/over.png" id="6_5vw27"]
+[ext_resource type="Texture2D" uid="uid://by6hwxangc313" path="res://asset/texture/progress.png" id="7_kek77"]
+[ext_resource type="ArrayMesh" uid="uid://wpsvmsj6ax5x" path="res://asset/boat_model/cargo-container-a.obj" id="9_vivmo"]
+[ext_resource type="ArrayMesh" uid="uid://7kn5xm0yxcf6" path="res://asset/boat_model/cargo-container-b.obj" id="10_2cqfq"]
+[ext_resource type="ArrayMesh" uid="uid://bpukks8maj1qj" path="res://asset/boat_model/cargo-container-c.obj" id="11_yaehf"]
+[ext_resource type="ArrayMesh" uid="uid://com0xo2qboslk" path="res://asset/boat_model/cargo-pile-a.obj" id="12_074og"]
+[ext_resource type="ArrayMesh" uid="uid://c0fio0nw2neuu" path="res://asset/boat_model/cargo-pile-b.obj" id="13_cegan"]
+[ext_resource type="ArrayMesh" uid="uid://e42golvlbmq2" path="res://asset/boat_model/ramp-wide.obj" id="14_82xsv"]
+[ext_resource type="ArrayMesh" uid="uid://bde31bxec1c32" path="res://asset/boat_model/ramp.obj" id="15_getpj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0xm2m"]
+shader = ExtResource("1_ig7tw")
+shader_parameter/use_debanding = true
+shader_parameter/atmosphere_sample_count = 64
+shader_parameter/elevation = 0.0
+shader_parameter/rayleigh_strength = 1.0
+shader_parameter/mie_strength = 1.0
+shader_parameter/ozone_strength = 1.0
+shader_parameter/mie_anisotropy_factor = 0.75
+shader_parameter/atmosphere_density = 1.0
+shader_parameter/exposure = 10.0
+shader_parameter/sun_disc_feather = 0.5
+shader_parameter/sundisc_intensity = 100.0
+shader_parameter/stars_exposure = 5.0
+shader_parameter/stars_rotation = Basis(1, 0, 0, 0, 1, 0, 0, 0, 1)
+shader_parameter/dim_stars_at_day = true
+shader_parameter/moon_dist = PackedFloat32Array(0, 0, 0)
+shader_parameter/moon_uv_x_offset = PackedFloat32Array(0, 0, 0)
+shader_parameter/moon_textures = null
+shader_parameter/hole_in_center = false
+shader_parameter/hole_radius = 5.0
+shader_parameter/hole_feather = 10.0
+shader_parameter/cloud_falloff_coeff = 0.3
+shader_parameter/clouds_alpha_lower_bound = 0.0
+shader_parameter/clouds_alpha_upper_bound = 0.15
+shader_parameter/cloud_base_color = Color(0.85, 0.85, 0.9, 1)
+shader_parameter/cloud_overcast_color = Color(0.35, 0.4, 0.45, 1)
+shader_parameter/coverage = 0.35
+shader_parameter/cloud_smoothness = 0.05
+shader_parameter/apply_stochastic_jitter = false
+shader_parameter/stochastic_jitter_amount = 0.1
+shader_parameter/cloud_base_march_dist = 10.0
+shader_parameter/cloud_marches = 64
+shader_parameter/density_coeff = 1.0
+shader_parameter/cloud_noise_factor = 0.5
+shader_parameter/cloud_shape_size = 1.0
+shader_parameter/cloud_shape_offset = Vector3(0, 0, 0)
+shader_parameter/cloud_noise_size = 1.0
+shader_parameter/cloud_noise_offset = Vector3(0, 0, 0)
+shader_parameter/clouds_anisotropy_factor = 0.25
+shader_parameter/light_marches = 8
+shader_parameter/light_max_dist = 5.0
+shader_parameter/light_strength = 15.0
+shader_parameter/use_cirrus = true
+shader_parameter/cirrus_squish = Vector2(4, 1)
+shader_parameter/cirrus_scale = 1.0
+shader_parameter/cirrus_treshold = 0.75
+shader_parameter/cirrus_feather = 0.25
+shader_parameter/cirrus_offset = Vector2(0, 0)
+shader_parameter/cirrus_distortion_scale = 1.0
+shader_parameter/cirrus_distortion_strength = 0.4
+shader_parameter/cirrus_distortion_offset = Vector2(0, 0)
+shader_parameter/cirrus_mask_scale = 1.0
+shader_parameter/cirrus_mask_treshold = 0.6
+shader_parameter/cirrus_mask_feather = 0.4
+shader_parameter/cirrus_opacity = 0.2
+shader_parameter/use_rainbow = false
+shader_parameter/behind_clouds = false
+shader_parameter/rainbow_width = 0.05
+shader_parameter/rainbow_offset = 0.65
+shader_parameter/rainbow_opacity = 0.1
+shader_parameter/double_rainbow = true
+
+[sub_resource type="Sky" id="Sky_7dm0k"]
+sky_material = SubResource("ShaderMaterial_0xm2m")
+
+[sub_resource type="Environment" id="Environment_g4v7s"]
+background_mode = 2
+sky = SubResource("Sky_7dm0k")
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.6
+glow_bloom = 0.06
+fog_mode = 1
+fog_light_color = Color(0.6509804, 0.68235296, 0.7294118, 1)
+fog_density = 0.3608
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sea"]
+size = Vector3(1000, 0.5, 1000)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d0u6y"]
+render_priority = 0
+shader = ExtResource("2_1bvp3")
+shader_parameter/out_color = Color(0, 0.45229775, 1.3859214, 1)
+shader_parameter/amount = 0.60000000894071
+shader_parameter/speed = 1.60000002384192
+shader_parameter/beer_factor = 0.2
+shader_parameter/metallic = 0.6
+shader_parameter/specular = 0.5
+shader_parameter/roughness = 0.2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
+material = SubResource("ShaderMaterial_d0u6y")
+size = Vector2(1000, 1000)
+subdivide_width = 300
+subdivide_depth = 300
+
+[node name="Node3D" type="Node3D" unique_id=384227398]
+script = ExtResource("1_main")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1587170416]
+stream = ExtResource("2_yaehf")
+volume_db = -6.0
+autoplay = true
+parameters/looping = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=577956316]
+environment = SubResource("Environment_g4v7s")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2139374069]
+transform = Transform3D(1, 0, 0, 0, 0.9961947, 0.08715574, 0, -0.08715574, 0.9961947, 0, 0, 0)
+light_energy = 3.0
+
+[node name="Sea" type="StaticBody3D" parent="." unique_id=1693617060]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sea" unique_id=1740271093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("BoxShape3D_sea")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Sea" unique_id=1307235032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("PlaneMesh_g4v7s")
+
+[node name="PlayerBoat" parent="." unique_id=2021275189 instance=ExtResource("3_boat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+attach_camera = true
+engine_power = 32.0
+turn_torque = 24.0
+max_speed = 48.0
+
+[node name="EnemySpawner" type="Node3D" parent="." unique_id=2068319749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16)
+script = ExtResource("1_spawner")
+max_enemies = 9
+water_level = 0.8
+
+[node name="BuoyFlag" type="MeshInstance3D" parent="EnemySpawner" unique_id=162368528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = ExtResource("6_2cqfq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=775270916]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=2081687141]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -103.0
+offset_top = 16.0
+offset_right = 103.0
+offset_bottom = 39.0
+grow_horizontal = 2
+text = "海上碰碰车 SeaDumper Demo Dv2026070201a"
+
+[node name="PlayerHealthTrail" type="TextureProgressBar" parent="CanvasLayer" unique_id=1133056579]
+texture_filter = 1
+offset_left = 51.0
+offset_top = 38.0
+offset_right = 85.0
+offset_bottom = 48.0
+scale = Vector2(3, 3)
+value = 100.0
+texture_under = ExtResource("5_272bh")
+texture_over = ExtResource("6_5vw27")
+texture_progress = ExtResource("7_kek77")
+tint_progress = Color(1, 0.75, 0.75, 0.95)
+
+[node name="PlayerHealthBar" type="TextureProgressBar" parent="CanvasLayer" unique_id=1133056578]
+texture_filter = 1
+offset_left = 51.0
+offset_top = 38.0
+offset_right = 85.0
+offset_bottom = 48.0
+scale = Vector2(3, 3)
+value = 100.0
+texture_under = ExtResource("5_272bh")
+texture_over = ExtResource("6_5vw27")
+texture_progress = ExtResource("7_kek77")
+tint_progress = Color(0.2, 0.95, 0.25, 1)
+
+[node name="KillCountLabel" type="Label" parent="CanvasLayer" unique_id=1214940115]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1229.0
+offset_top = 73.0
+offset_right = -1120.0
+offset_bottom = 101.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 20
+text = "击杀: 0"
+
+[node name="CargoContainerA" type="MeshInstance3D" parent="." unique_id=1687658162]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -74.08532, 0, -15.674667)
+visible = false
+mesh = ExtResource("9_vivmo")
+
+[node name="CargoContainerB" type="MeshInstance3D" parent="." unique_id=1420760117]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -33.977432, -7.6293945e-06, -76.12436)
+visible = false
+mesh = ExtResource("10_2cqfq")
+
+[node name="CargoContainerC" type="MeshInstance3D" parent="." unique_id=1339630069]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 74.98126, 0, -4.622032)
+visible = false
+mesh = ExtResource("11_yaehf")
+
+[node name="CargoPileA" type="MeshInstance3D" parent="." unique_id=297836429]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 33.693962, 0, -39.884937)
+visible = false
+mesh = ExtResource("12_074og")
+
+[node name="CargoPileB" type="MeshInstance3D" parent="." unique_id=1347792568]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 15.442238, -7.6293945e-06, -82.82432)
+visible = false
+mesh = ExtResource("13_cegan")
+
+[node name="RampWide" type="MeshInstance3D" parent="." unique_id=517866056]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 95.85009, 1.5258789e-05, -35.463524)
+visible = false
+mesh = ExtResource("14_82xsv")
+
+[node name="Ramp" type="MeshInstance3D" parent="." unique_id=889479355]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 125.83331, 0, 65.70866)
+visible = false
+mesh = ExtResource("15_getpj")
+
+[editable path="PlayerBoat"]
